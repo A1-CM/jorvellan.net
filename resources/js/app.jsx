@@ -770,7 +770,7 @@ function App() {
                     <button ref={menuButtonRef} className={`mobile-menu-toggle${menuOpen ? ' is-open' : ''}`} type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button>
                     <nav id="primary-navigation" className={menuOpen ? 'main-nav open' : 'main-nav'} aria-label="Main navigation">
                         {navigationItems.map((item) => <a key={item.page} className={item.active ?? page === item.page ? 'is-current' : undefined} href={item.href} aria-current={item.active ?? page === item.page ? (page === 'home' && item.page !== 'home' ? 'location' : 'page') : undefined} onClick={closeMenu}>{item.label}</a>)}
-                        <a className="nav-signin" href="/login" onClick={closeMenu}>Sign in</a>
+                        {/* <a className="nav-signin" href="/login" onClick={closeMenu}>Sign in</a> */}
                     </nav>
                     <a className={`nav-product${page === 'product' ? ' is-current' : ''}`} href="/product" aria-current={page === 'product' ? 'page' : undefined} onClick={closeMenu}>Explore product <Arrow /></a>
                 </div>
