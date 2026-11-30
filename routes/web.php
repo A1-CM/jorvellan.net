@@ -34,6 +34,8 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/dashboard/demo', fn () => redirect()->route('dashboard'))->name('dashboard.demo');
     Route::get('/search', [WorkspaceController::class, 'search'])->name('workspace.search');
     Route::get('/activity', [WorkspaceController::class, 'activity'])->name('workspace.activity');
+    Route::get('/activity/export', [WorkspaceController::class, 'exportActivity'])->name('workspace.activity.export');
+    Route::post('/processes/{process}/stages/{stage}/move', [WorkflowStageController::class, 'move'])->name('processes.stages.move');
     Route::resource('processes', ProcessRecordController::class);
     Route::resource('processes.stages', WorkflowStageController::class)->except(['index', 'show']);
     Route::resource('observations', ProcessObservationController::class);

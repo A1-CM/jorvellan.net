@@ -7,6 +7,7 @@ use App\Models\WorkflowStage;
 use App\Services\ActivityLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -65,6 +66,44 @@ class WorkflowStageController extends Controller
         $stage->delete();
 
         return redirect()->route('processes.show', $process)->with('status', 'Workflow stage deleted.');
+    }
+
+    public function move(Request $request, ProcessRecord $process, WorkflowStage $stage, ActivityLogger $activityLogger): RedirectResponse
+    {
+        $this->ensureOwned($request, $process);
+        $this->ensureStage($process, $stage);
+        $validated = $request->validate(['direction' => ['required', Rule::in(['up', 'down'])]]);
+        $stages = $process->workflowStages()->with('dependency')->orderBy('position')->get();
+        $currentIndex = $stages->search(fn (WorkflowStage $item): bool => $item->is($stage));
+        $targetIndex = $currentIndex + ($validated['direction'] === 'up' ? -1 : 1);
+        $neighbor = $stages->get($targetIndex);
+
+        if (! $neighbor) {
+            return redirect()->route('processes.show', $process);
+        }
+
+        $positions = $stages->mapWithKeys(fn (WorkflowStage $item): array => [$item->id => $item->position])->all();
+        $positions[$stage->id] = $neighbor->position;
+        $positions[$neighbor->id] = $stage->position;
+        foreach ($stages as $item) {
+            if ($item->depends_on_stage_id && $positions[$item->depends_on_stage_id] >= $positions[$item->id]) {
+                return redirect()->route('processes.show', $process)
+                    ->withErrors(['stage_order' => 'This stage cannot move because it would place a dependency after the stage that needs it.']);
+            }
+        }
+
+        $currentPosition = $stage->position;
+        $neighborPosition = $neighbor->position;
+        DB::transaction(function () use ($process, $stage, $neighbor, $currentPosition, $neighborPosition): void {
+            $temporaryPosition = (int) $process->workflowStages()->max('position') + 1;
+            $stage->update(['position' => $temporaryPosition]);
+            $neighbor->update(['position' => $currentPosition]);
+            $stage->update(['position' => $neighborPosition]);
+        });
+
+        $activityLogger->record($request->user(), 'updated', $stage, 'Reordered workflow stage “'.$stage->name.'” in '.$process->name.'.');
+
+        return redirect()->route('processes.show', $process)->with('status', 'Workflow stage order updated.');
     }
 
     /**

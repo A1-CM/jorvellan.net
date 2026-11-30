@@ -16,15 +16,28 @@ class ProcessObservationController extends Controller
 {
     public function index(Request $request): View
     {
+        $filters = $request->validate([
+            'process_record_id' => ['nullable', 'integer'],
+            'review_status' => ['nullable', Rule::in(['needs_review', 'accepted', 'declined'])],
+            'priority' => ['nullable', Rule::in(['Low', 'Medium', 'High', 'Critical'])],
+            'category' => ['nullable', 'string', 'max:100'],
+            'from' => ['nullable', 'date'],
+            'to' => ['nullable', 'date', 'after_or_equal:from'],
+        ]);
         $observations = ProcessObservation::query()
             ->whereHas('processRecord', fn ($query) => $query->where('user_id', $request->user()->id))
-            ->when($request->filled('review_status'), fn ($query) => $query->where('review_status', $request->string('review_status')->toString()))
+            ->when(isset($filters['process_record_id']), fn ($query) => $query->where('process_record_id', $filters['process_record_id']))
+            ->when(isset($filters['review_status']), fn ($query) => $query->where('review_status', $filters['review_status']))
+            ->when(isset($filters['priority']), fn ($query) => $query->where('priority', $filters['priority']))
+            ->when(isset($filters['category']), fn ($query) => $query->where('category', $filters['category']))
+            ->when(isset($filters['from']), fn ($query) => $query->whereDate('observed_on', '>=', $filters['from']))
+            ->when(isset($filters['to']), fn ($query) => $query->whereDate('observed_on', '<=', $filters['to']))
             ->with(['processRecord:id,name', 'workflowStage:id,name'])
             ->latest('observed_on')->paginate(20)->withQueryString();
 
         return $this->appPage('observation-list', 'Observations', 'Record and review operational observations.', [
             'observations' => $observations,
-            'filters' => $request->only(['review_status']),
+            'filters' => $filters,
             'processes' => ProcessRecord::query()->where('user_id', $request->user()->id)->orderBy('name')->get(['id', 'name']),
         ]);
     }
@@ -95,7 +108,7 @@ class ProcessObservationController extends Controller
             'process_record_id' => ['required', 'integer', Rule::exists('process_records', 'id')->where('user_id', $request->user()->id)],
             'workflow_stage_id' => ['nullable', 'integer', 'exists:workflow_stages,id'],
             'category' => ['required', 'string', 'max:100'],
-            'priority' => ['required', Rule::in(['Low', 'Medium', 'High'])],
+            'priority' => ['required', Rule::in(['Low', 'Medium', 'High', 'Critical'])],
             'title' => ['required', 'string', 'max:180'],
             'detail' => ['required', 'string', 'max:5000'],
             'review_status' => ['required', Rule::in(['needs_review', 'accepted', 'declined'])],
