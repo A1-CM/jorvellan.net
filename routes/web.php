@@ -84,11 +84,11 @@ Route::view('/how-it-works', 'welcome', [
 Route::view('/terms', 'welcome', [
     'page' => 'terms',
     'title' => 'Terms of Use | Jorvellan',
-    'description' => 'Draft terms of use for the Jorvellan website, prepared for company review.',
+    'description' => 'Terms of use for the Jorvellan website and personal workspace.',
 ])->name('terms');
 
 Route::view('/privacy', 'welcome', [
     'page' => 'privacy',
     'title' => 'Privacy Policy | Jorvellan',
-    'description' => 'Draft privacy policy describing the intended handling of information on the Jorvellan marketing website.',
+    'description' => 'Privacy policy explaining how Jorvellan handles website, account and workspace information.',
 ])->name('privacy');

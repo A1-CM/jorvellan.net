@@ -21,14 +21,14 @@ class PortalController extends Controller
     {
         $plans = Plan::query()->where('is_active', true)->orderBy('sort_order')->get();
 
-        return $this->page('pricing', 'Pricing | Jorvellan', 'Draft plan options for the proposed Jorvellan operations workspace.', ['plans' => $plans]);
+        return $this->page('pricing', 'Plans | Jorvellan', 'Explore Jorvellan workspace plans and discuss the right fit for your team.', ['plans' => $plans]);
     }
 
     public function checkout(Request $request, string $slug): View
     {
         $plan = Plan::query()->where('is_active', true)->where('slug', $slug)->firstOrFail();
 
-        return $this->page('checkout', 'Checkout | Jorvellan', 'Simulated checkout for a Jorvellan draft plan. No payment is processed.', [
+        return $this->page('checkout', 'Plan selection | Jorvellan', 'Review a Jorvellan plan selection. No payment is processed.', [
             'plan' => $plan,
             'errors' => $request->session()->get('errors')?->getMessages() ?? [],
             'old' => $request->session()->get('_old_input', []),
