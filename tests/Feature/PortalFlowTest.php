@@ -22,7 +22,10 @@ class PortalFlowTest extends TestCase
         $pricingResponse = $this->get(route('pricing'));
 
         $pricingResponse->assertOk()
-            ->assertSee('Team')
+            ->assertSee('Starter')
+            ->assertSee('Professional')
+            ->assertSee('Enterprise')
+            ->assertSee('Process registry management')
             ->assertSee('&quot;price_cents&quot;:4900', false);
 
         $this->get(route('dashboard.demo'))->assertRedirect(route('login'));
