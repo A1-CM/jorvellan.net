@@ -782,9 +782,9 @@ function App() {
                     <div className="hero-container site-container">
                         <div className="hero-copy">
                             <p className="hero-kicker"><span /> AI PROCESS DISCOVERY & WORKFLOW INTELLIGENCE</p>
-                            <h1>When work spans<br />teams, context<br /><em>gets lost.</em></h1>
-                            <p className="hero-description">Jorvellan brings process records, workflow stages, observations and improvement actions into one structured workspace your team can review together.</p>
-                            <div className="hero-buttons"><a className="button button-mint" href="#product">See the workspace <Arrow /></a><a className="button button-outline" href="#how-it-works">How it works <span aria-hidden="true">↓</span></a></div>
+                            <h1>Discover Smarter Ways to<br />Optimize Enterprise<br /><em>Workflows</em></h1>
+                            <p className="hero-description">Jorvellan brings business processes, workflow visibility, and operational intelligence together in one platform. Identify bottlenecks, understand process performance, and organize improvement opportunities to build more efficient enterprise operations.</p>
+                            <div className="hero-buttons"><a className="button button-mint" href="#product">Explore Platform</a><a className="button button-outline" href="#how-it-works">Discover Our Solutions <span aria-hidden="true">↓</span></a></div>
                             <div className="hero-assurance"><span>✓</span> A product concept built around clear records and human review.</div>
                         </div>
                         <div className="hero-visual" aria-hidden="true">
@@ -802,11 +802,22 @@ function App() {
 
                 <section className="problem-section section-space">
                     <div className="site-container">
-                        <SectionHeading eyebrow="THE OPERATIONAL CHALLENGE" title={<>A process can cross teams<br />without a shared picture.</>} text="Ownership, workflow stages, performance notes and improvement actions can end up in separate places. Jorvellan brings those details into a structured workspace people can review together." />
+                        {/* 
+                        Disconnected processes, limited workflow visibility, and untracked bottlenecks make it difficult for organizations to maintain efficiency and drive continuous operational improvement.
+
+                            01. Process Fragmentation
+                            Business processes are scattered across departments, making information difficult to access, maintain, and standardize.
+                            02. Workflow Blindspots
+                            Unclear workflow stages and dependencies make it harder to identify delays, monitor progress, and understand operational performance.
+                            03. Improvement Gaps
+                            Without structured tracking, bottlenecks and improvement initiatives often lack clear ownership, priorities, and measurable outcomes.
+
+                        */}
+                        <SectionHeading eyebrow="THE OPERATIONAL CHALLENGE" title={<>Why Enterprise Processes Struggle<br />Without Unified Operational Visibility</>} text="Disconnected processes, limited workflow visibility, and untracked bottlenecks make it difficult for organizations to maintain efficiency and drive continuous operational improvement." />
                         <div className="problem-grid">
-                            <article><span>01 · RECORDS</span><h3>Process context gets separated</h3><p>Owners, departments and current versions are harder to connect to day-to-day work.</p></article>
-                            <article><span>02 · HANDOFFS</span><h3>Workflow gaps stay unclear</h3><p>Stages, tasks and dependencies can be difficult to trace across teams.</p></article>
-                            <article><span>03 · FOLLOW-THROUGH</span><h3>Improvement loses its trail</h3><p>Observations, proposed actions, owners and outcomes need a shared record.</p></article>
+                            <article><span>01 · RECORDS</span><h3>Process Fragmentation</h3><p>Business processes are scattered across departments, making information difficult to access, maintain, and standardize.</p></article>
+                            <article><span>02 · HANDOFFS</span><h3>Workflow Blindspots</h3><p>Unclear workflow stages and dependencies make it harder to identify delays, monitor progress, and understand operational performance.</p></article>
+                            <article><span>03 · FOLLOW-THROUGH</span><h3>Improvement Gaps</h3><p>Without structured tracking, bottlenecks and improvement initiatives often lack clear ownership, priorities, and measurable outcomes.</p></article>
                         </div>
                     </div>
                 </section>
@@ -825,23 +836,34 @@ function App() {
 
                 <section className="feature-section section-space" id="features">
                     <div className="site-container">
-                        <div className="feature-heading-row"><SectionHeading eyebrow="ONE CONNECTED WORKSPACE" title={<>From process records<br />to improvement actions.</>} text="Bring the essential parts of process improvement into view, with a clear record at each step." /><a className="inline-link feature-all-link" href="/features">See all features <Arrow /></a></div>
+                        <div className="feature-heading-row"><SectionHeading eyebrow="ONE CONNECTED WORKSPACE" title={<>Bring Every Business Process<br />Into One Intelligent Workspace</>} text="Jorvellan unifies process documentation, workflow management, and operational insights in one structured environment, helping teams improve visibility, coordination, and continuous process improvement." /><a className="inline-link feature-all-link" href="/features">See all features <Arrow /></a></div>
                         <div className="feature-grid">
-                            <article className="feature-card"><span className="feature-icon icon-teal">▤</span><small>DOCUMENT</small><h3>Process registry</h3><p>Record owners, departments, categories, status, versions and review dates.</p><a href="/features">Explore features <Arrow /></a></article>
-                            <article className="feature-card"><span className="feature-icon icon-blue">⌘</span><small>MAP</small><h3>Workflow visibility</h3><p>Describe stages, tasks, dependencies and the people responsible for handoffs.</p><a href="/features">Explore features <Arrow /></a></article>
-                            <article className="feature-card"><span className="feature-icon icon-gold">↗</span><small>IMPROVE</small><h3>Actions with context</h3><p>Connect bottlenecks and improvement opportunities to owners and outcomes.</p><a href="/features">Explore features <Arrow /></a></article>
+                            <article className="feature-card"><span className="feature-icon icon-teal">▤</span><small>DOCUMENT</small><h3>Centralized Process Management</h3><p>Organize business processes, ownership, departments, and documentation through a unified process registry.</p><a href="/features">Explore features <Arrow /></a></article>
+                            <article className="feature-card"><span className="feature-icon icon-blue">⌘</span><small>MAP</small><h3>Connected Workflow Visibility</h3><p>Map workflow stages, manage dependencies, and monitor progress to understand how business operations move forward.</p><a href="/features">Explore features <Arrow /></a></article>
+                            <article className="feature-card"><span className="feature-icon icon-gold">↗</span><small>IMPROVE</small><h3>Structured Process Intelligence</h3><p>Track bottlenecks, review AI-suggested insights, and manage improvement opportunities with clear ownership and accountability.</p><a href="/features">Explore features <Arrow /></a></article>
                         </div>
                     </div>
                 </section>
 
                 <section className="how-section section-space" id="how-it-works">
                     <div className="site-container how-layout">
-                        <div className="how-intro"><p className="eyebrow eyebrow-light">A PRACTICAL IMPROVEMENT LOOP</p><h2>Make the work visible.<br /><em>Move forward together.</em></h2><p>Jorvellan supports a structured way to document process knowledge, understand the flow and keep improvement decisions reviewable.</p><a className="inline-link link-light" href="/how-it-works">See how it works <Arrow /></a></div>
+                        <div className="how-intro"><p className="eyebrow eyebrow-light">A PRACTICAL IMPROVEMENT LOOP</p><h2>From Process Discovery to<br /><em>Continuous Operational Improvement</em></h2><p>Jorvellan transforms scattered business processes into structured workflows, helping teams understand operations, identify inefficiencies, and manage meaningful improvements.</p><a className="inline-link link-light" href="/how-it-works">See how it works <Arrow /></a></div>
                         <div className="how-steps">
-                            <article><i>01</i><div><h3>Document</h3><p>Capture the process, its owner and the current version.</p></div></article>
-                            <article><i>02</i><div><h3>Map</h3><p>Describe stages, tasks, dependencies and handoffs.</p></div></article>
-                            <article><i>03</i><div><h3>Review</h3><p>Review observations and possible insights with people who know the process.</p></div></article>
-                            <article><i>04</i><div><h3>Improve</h3><p>Assign actions, review suggestions and record outcomes.</p></div></article>
+                            {/* 
+                            01. Discover Processes
+                            Document business processes, define ownership, and organize essential operational information.
+                            02. Map Workflows
+                            Structure workflow stages, tasks, dependencies, and responsibilities for better visibility.
+                            03. Identify Bottlenecks
+                            Monitor performance, recognize operational delays, and record opportunities for improvement.
+                            04. Drive Improvements
+                            Review AI-suggested insights, prioritize actions, and track improvement progress over time.
+
+                            */}
+                            <article><i>01</i><div><h3>Discover Processes</h3><p>Document business processes, define ownership, and organize essential operational information.</p></div></article>
+                            <article><i>02</i><div><h3>Map Workflows</h3><p>Structure workflow stages, tasks, dependencies and responsibilities for better visibility.</p></div></article>
+                            <article><i>03</i><div><h3>Identify Bottlenecks</h3><p>Monitor performance, recognize operational delays, and record opportunities for improvement.</p></div></article>
+                            <article><i>04</i><div><h3>Drive Improvements</h3><p>Review AI-suggested insights, prioritize actions, and track improvement progress over time.</p></div></article>
                         </div>
                     </div>
                 </section>
@@ -849,7 +871,7 @@ function App() {
                 <section className="about-section section-space" id="about">
                     <div className="site-container about-layout">
                         <div className="about-mark" aria-hidden="true"><span>J</span><i /><b /></div>
-                        <div className="about-copy"><p className="eyebrow">ABOUT JORVELLAN</p><h2>Built for the people<br />who make operations better.</h2><p>Jorvellan is developing a clearer, more structured way for organizations to understand their processes and coordinate improvement work across teams.</p><p className="about-founder">Founded by <strong>Aadhirayan Thamilini</strong><span>21 August 2023 · Sri Lanka and United States</span></p><a className="inline-link" href="/about">More about Jorvellan <Arrow /></a></div>
+                        <div className="about-copy"><p className="eyebrow">ABOUT JORVELLAN</p><h2>Building Clarity Into <br />Every Enterprise Process</h2><p>Jorvellan is an enterprise process intelligence company focused on helping organizations bring structure, visibility, and intelligence to complex business operations. Our mission is to make enterprise processes easier to understand, manage, and continuously improve.</p><p className="about-founder">Founded by <strong>Aadhirayan Thamilini</strong><span>21 August 2023 · Sri Lanka and United States</span></p><a className="inline-link" href="/about">More about Jorvellan <Arrow /></a></div>
                     </div>
                 </section>
 
@@ -860,7 +882,7 @@ function App() {
 
             <footer className="site-footer">
                 <div className="site-container footer-top">
-                    <div className="footer-brand"><Brand light current={page === 'home'} /><p>Jorvellan (Pvt) Ltd · Sri Lanka<br />Jorvellan Inc. · United States<br /><a href="mailto:support@jorvellan.net">support@jorvellan.net</a></p></div>
+                    <div className="footer-brand"><Brand light current={page === 'home'} /><p>Jorvellan empowers enterprises to streamline workflows, uncover bottlenecks, monitor operational performance, and drive continuous process improvement through intelligent process management.</p><p>Jorvellan (Pvt) Ltd · Sri Lanka<br />Jorvellan Inc. · United States<br /><a href="mailto:support@jorvellan.net">support@jorvellan.net</a></p></div>
                     <div className="footer-link-group"><p>EXPLORE</p><nav aria-label="Product navigation"><a href="/product" aria-current={page === 'product' ? 'page' : undefined}>Product</a><a href="/features" aria-current={page === 'features' ? 'page' : undefined}>Features</a><a href="/how-it-works" aria-current={page === 'how-it-works' ? 'page' : undefined}>How it works</a><a href="/pricing" aria-current={page === 'pricing' ? 'page' : undefined}>Plans</a><a href="/dashboard">Your workspace</a><a href="/register">Create account</a></nav></div>
                     <div className="footer-link-group"><p>JORVELLAN</p><nav aria-label="Company navigation"><a href="/about" aria-current={page === 'about' ? 'page' : undefined}>About</a><a href="/contact" aria-current={page === 'contact' ? 'page' : undefined}>Contact</a></nav></div>
                     <div className="footer-link-group"><p>INFORMATION</p><nav className="legal-links" aria-label="Legal navigation"><a className={page === 'terms' ? 'is-current' : undefined} href="/terms" aria-current={page === 'terms' ? 'page' : undefined}>Terms</a><a className={page === 'privacy' ? 'is-current' : undefined} href="/privacy" aria-current={page === 'privacy' ? 'page' : undefined}>Privacy policy</a><button className="footer-cookie-settings" type="button" onClick={reopenCookieSettings}>Cookie settings</button></nav></div>
