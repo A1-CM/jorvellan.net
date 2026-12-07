@@ -887,7 +887,7 @@ function App() {
                     <div className="footer-link-group"><p>JORVELLAN</p><nav aria-label="Company navigation"><a href="/about" aria-current={page === 'about' ? 'page' : undefined}>About</a><a href="/contact" aria-current={page === 'contact' ? 'page' : undefined}>Contact</a></nav></div>
                     <div className="footer-link-group"><p>INFORMATION</p><nav className="legal-links" aria-label="Legal navigation"><a className={page === 'terms' ? 'is-current' : undefined} href="/terms" aria-current={page === 'terms' ? 'page' : undefined}>Terms</a><a className={page === 'privacy' ? 'is-current' : undefined} href="/privacy" aria-current={page === 'privacy' ? 'page' : undefined}>Privacy policy</a><button className="footer-cookie-settings" type="button" onClick={reopenCookieSettings}>Cookie settings</button></nav></div>
                 </div>
-                <div className="site-container footer-bottom"><span>© 2026 Jorvellan</span><span>Proposed product concept · Sample data is illustrative</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+                <div className="site-container footer-bottom"><span>© 2026 Jorvellan</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
             </footer>
             <CookieConsentBanner choice={cookieChoice} onSave={saveCookieChoice} />
             <SiteChatWidget />
